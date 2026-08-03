@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a1128" />
+<title>Margarita Island — Frozen Margaritas & Bar Grill in Coney Island, Brooklyn</title>
+<meta name="description" content="Coney Island's biggest indoor + outdoor bar & grill. Frozen margaritas, tacos, live DJs and beach vibes — steps from the Wonder Wheel at 1105 Bowery Street, Brooklyn." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍹</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+  :root{
+    --sunset:#ff6b35;
+    --coral:#ff3d7f;
+    --gold:#ffb703;
+    --teal:#0bb4b0;
+    --teal-deep:#087e7b;
+    --navy:#0a1128;
+    --navy-soft:#111a3a;
+    --cream:#fff8f0;
+    --ink:#141225;
+    --sun-grad:linear-gradient(120deg,#ff3d7f 0%,#ff6b35 48%,#ffb703 100%);
+    --ocean-grad:linear-gradient(135deg,#0bb4b0,#087e7b);
+    --radius:20px;
+    --max:1200px;
+    --shadow:0 24px 60px rgba(10,17,40,.28);
+    --shadow-sm:0 10px 30px rgba(10,17,40,.14);
+  }
+  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body{
+    font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  h1,h2,h3{ line-height:1.08; letter-spacing:-.02em; font-weight:800; }
+  .wrap{ width:100%; max-width:var(--max); margin:0 auto; padding:0 22px; }
+  .script{ font-family:'Pacifico',cursive; font-weight:400; letter-spacing:0; }
+  .grad-text{ background:var(--sun-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex; align-items:center; gap:.5rem;
+    font-weight:700; font-size:1rem; padding:.95rem 1.7rem; border-radius:999px;
+    cursor:pointer; border:none; transition:transform .2s ease, box-shadow .2s ease, background .2s;
+    white-space:nowrap;
+  }
+  .btn-primary{ background:var(--sun-grad); color:#fff; box-shadow:0 12px 28px rgba(255,61,127,.4); }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 40px rgba(255,61,127,.5); }
+  .btn-ghost{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); backdrop-filter:blur(6px); }
+  .btn-ghost:hover{ background:rgba(255,255,255,.24); transform:translateY(-3px); }
+  .btn-teal{ background:var(--ocean-grad); color:#fff; box-shadow:0 12px 28px rgba(11,180,176,.4); }
+  .btn-teal:hover{ transform:translateY(-3px); box-shadow:0 18px 40px rgba(11,180,176,.5); }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.1rem clamp(22px,4vw,48px);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  }
+  header.nav.scrolled{ background:rgba(10,17,40,.92); backdrop-filter:blur(12px); box-shadow:0 6px 24px rgba(0,0,0,.28); padding:.7rem clamp(22px,4vw,48px); }
+  .logo{ display:flex; align-items:center; gap:.55rem; color:#fff; font-size:1.5rem; }
+  .logo .mark{ font-size:1.7rem; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
+  .logo b{ font-family:'Pacifico',cursive; font-weight:400; font-size:1.5rem; letter-spacing:.5px; }
+  nav.links{ display:flex; align-items:center; gap:2rem; }
+  nav.links a{ color:#fff; font-weight:600; font-size:.98rem; position:relative; opacity:.92; }
+  nav.links a::after{ content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--gold); transition:width .25s ease; }
+  nav.links a:hover::after{ width:100%; }
+  nav.links a:hover{ opacity:1; }
+  .nav-cta{ background:var(--sun-grad); color:#fff !important; padding:.6rem 1.25rem; border-radius:999px; box-shadow:0 8px 20px rgba(255,61,127,.4); }
+  .nav-cta::after{ display:none; }
+  .burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; z-index:110; }
+  .burger span{ width:26px; height:3px; background:#fff; border-radius:3px; transition:.3s; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:center;
+    color:#fff; overflow:hidden; isolation:isolate;
+  }
+  .hero-bg{ position:absolute; inset:0; z-index:-2; }
+  .hero-bg img{ width:100%; height:100%; object-fit:cover; animation:slowzoom 20s ease-in-out infinite alternate; }
+  @keyframes slowzoom{ from{ transform:scale(1);} to{ transform:scale(1.12);} }
+  .hero-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,17,40,.35) 0%, rgba(10,17,40,.35) 40%, rgba(10,17,40,.82) 100%); }
+  .hero-content{ position:relative; z-index:2; padding-top:80px; }
+  .hero .eyebrow{
+    display:inline-flex; align-items:center; gap:.5rem; font-weight:600; font-size:.9rem;
+    letter-spacing:.14em; text-transform:uppercase; background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.3); padding:.5rem 1.1rem; border-radius:999px; backdrop-filter:blur(6px);
+  }
+  .hero h1{ font-size:clamp(2rem,8vw,6rem); font-weight:900; margin:1.2rem 0 .4rem; text-shadow:0 6px 30px rgba(0,0,0,.4); overflow-wrap:break-word; }
+  .hero .slogan{ font-size:clamp(1.3rem,3.6vw,2rem); max-width:16ch; margin-bottom:1.6rem; text-shadow:0 3px 16px rgba(0,0,0,.5); }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; }
+  .hero-facts{ display:flex; flex-wrap:wrap; gap:1.4rem 2.2rem; margin-top:2.6rem; }
+  .hero-facts div{ display:flex; align-items:center; gap:.55rem; font-weight:600; font-size:.98rem; }
+  .hero-facts .ic{ font-size:1.3rem; }
+  .scroll-cue{ position:absolute; bottom:24px; left:50%; transform:translateX(-50%); z-index:2; color:#fff; opacity:.8; font-size:.8rem; letter-spacing:.2em; text-transform:uppercase; text-align:center; }
+  .scroll-cue span{ display:block; width:22px; height:36px; border:2px solid rgba(255,255,255,.6); border-radius:14px; margin:0 auto 8px; position:relative; }
+  .scroll-cue span::after{ content:''; position:absolute; top:7px; left:50%; transform:translateX(-50%); width:4px; height:8px; background:#fff; border-radius:2px; animation:wheel 1.5s infinite; }
+  @keyframes wheel{ 0%{ opacity:0; top:7px;} 40%{ opacity:1;} 80%{ opacity:0; top:18px;} 100%{ opacity:0;} }
+
+  /* floating decorative fruit */
+  .float{ position:absolute; z-index:1; pointer-events:none; opacity:.9; filter:drop-shadow(0 8px 16px rgba(0,0,0,.3)); }
+  .float.a{ font-size:3rem; top:22%; right:8%; animation:bob 6s ease-in-out infinite; }
+  .float.b{ font-size:2.2rem; bottom:26%; right:20%; animation:bob 5s ease-in-out infinite .6s; }
+  .float.c{ font-size:2.6rem; top:40%; left:5%; animation:bob 7s ease-in-out infinite 1.2s; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(-6deg);} 50%{ transform:translateY(-22px) rotate(8deg);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ position:relative; }
+  .pad{ padding:clamp(4rem,9vw,7rem) 0; }
+  .kicker{ display:inline-block; font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:.82rem; color:var(--coral); margin-bottom:.8rem; }
+  .sec-title{ font-size:clamp(2rem,5vw,3.2rem); font-weight:900; margin-bottom:1rem; }
+  .lead{ font-size:clamp(1.05rem,2vw,1.2rem); color:#4a4860; max-width:60ch; }
+
+  /* ---------- INTRO ---------- */
+  .intro-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(2rem,5vw,4.5rem); align-items:center; }
+  .intro-media{ position:relative; }
+  .intro-media img{ border-radius:26px; box-shadow:var(--shadow); width:100%; aspect-ratio:4/5; object-fit:cover; }
+  .intro-media .badge{
+    position:absolute; bottom:-24px; left:-24px; background:#fff; border-radius:20px; padding:1.1rem 1.4rem;
+    box-shadow:var(--shadow-sm); display:flex; align-items:center; gap:.9rem;
+  }
+  .intro-media .badge .big{ font-size:2rem; }
+  .intro-media .badge b{ display:block; font-size:1.05rem; }
+  .intro-media .badge small{ color:#8a8798; font-size:.82rem; }
+  .chips{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.8rem; }
+  .chip{ display:inline-flex; align-items:center; gap:.5rem; background:#fff; border:1.5px solid #ffe0d0; color:#3a3850; font-weight:600; font-size:.92rem; padding:.55rem 1.05rem; border-radius:999px; box-shadow:var(--shadow-sm); }
+
+  /* ---------- DRINKS ---------- */
+  .drinks{ background:var(--navy); color:#fff; overflow:hidden; }
+  .drinks .lead{ color:rgba(255,255,255,.72); }
+  .drink-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:3rem; }
+  .drink{
+    background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:1.6rem;
+    transition:transform .3s ease, border-color .3s ease, background .3s;
+  }
+  .drink:hover{ transform:translateY(-8px); border-color:var(--gold); background:linear-gradient(180deg,rgba(255,183,3,.14),rgba(255,255,255,.03)); }
+  .drink .emoji{ font-size:2.4rem; margin-bottom:.7rem; }
+  .drink h3{ font-size:1.3rem; margin-bottom:.35rem; }
+  .drink p{ color:rgba(255,255,255,.66); font-size:.95rem; }
+  .drink .price{ display:inline-block; margin-top:1rem; font-weight:800; color:var(--gold); font-size:1.05rem; }
+  .drinks .note{ margin-top:2rem; font-size:.9rem; color:rgba(255,255,255,.5); }
+
+  /* ---------- FOOD GALLERY ---------- */
+  .food-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:3rem; }
+  .food-card{ position:relative; border-radius:22px; overflow:hidden; box-shadow:var(--shadow-sm); aspect-ratio:4/5; }
+  .food-card img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .food-card:hover img{ transform:scale(1.08); }
+  .food-card .cap{
+    position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:1.4rem; color:#fff; background:linear-gradient(180deg,transparent 40%,rgba(10,17,40,.85));
+  }
+  .food-card .cap h3{ font-size:1.4rem; }
+  .food-card .cap p{ font-size:.92rem; opacity:.85; }
+
+  /* ---------- VIBE ---------- */
+  .vibe{ position:relative; color:#fff; overflow:hidden; }
+  .vibe-bg{ position:absolute; inset:0; z-index:-2; }
+  .vibe-bg img{ width:100%; height:100%; object-fit:cover; }
+  .vibe-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(120deg,rgba(10,17,40,.9) 0%,rgba(10,17,40,.55) 60%,rgba(255,61,127,.35) 100%); }
+  .vibe-inner{ max-width:34rem; }
+  .vibe h2{ font-size:clamp(2rem,5vw,3.4rem); font-weight:900; margin-bottom:1.1rem; }
+  .vibe p{ font-size:1.1rem; color:rgba(255,255,255,.85); margin-bottom:1rem; }
+
+  /* ---------- VISIT ---------- */
+  .visit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,3.5rem); align-items:stretch; }
+  .info-card{ background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:clamp(1.6rem,3vw,2.6rem); }
+  .info-row{ display:flex; gap:1rem; padding:1.1rem 0; border-bottom:1px solid #f0ece6; }
+  .info-row:last-child{ border-bottom:none; }
+  .info-row .ic{ font-size:1.5rem; flex-shrink:0; width:44px; height:44px; display:grid; place-items:center; background:linear-gradient(135deg,#fff1e8,#ffe3ef); border-radius:12px; }
+  .info-row b{ display:block; font-size:1.02rem; }
+  .info-row span,.info-row a{ color:#5a5770; font-size:.96rem; }
+  .info-row a:hover{ color:var(--coral); }
+  .hours-line{ display:flex; justify-content:space-between; gap:1rem; font-size:.96rem; color:#5a5770; padding:.15rem 0; }
+  .hours-line b{ color:var(--ink); }
+  .map-wrap{ border-radius:24px; overflow:hidden; box-shadow:var(--shadow); min-height:340px; }
+  .map-wrap iframe{ width:100%; height:100%; min-height:340px; border:0; display:block; }
+  .visit-cta{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:1.4rem; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--navy); color:#fff; text-align:center; padding:clamp(3rem,6vw,4.5rem) 0 2rem; }
+  footer .flogo{ font-family:'Pacifico',cursive; font-size:2rem; margin-bottom:.6rem; }
+  footer .fslogan{ color:rgba(255,255,255,.7); max-width:24ch; margin:0 auto 1.6rem; }
+  .socials{ display:flex; justify-content:center; gap:1rem; margin-bottom:1.8rem; }
+  .socials a{ width:46px; height:46px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.1); font-size:1.2rem; transition:.25s; }
+  .socials a:hover{ background:var(--sun-grad); transform:translateY(-4px); }
+  footer .fine{ color:rgba(255,255,255,.4); font-size:.82rem; margin-top:1.4rem; }
+  footer .fine a{ color:rgba(255,255,255,.6); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(34px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:none; }
+  .reveal.d1{ transition-delay:.1s; } .reveal.d2{ transition-delay:.2s; } .reveal.d3{ transition-delay:.3s; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    nav.links{
+      position:fixed; inset:0 0 0 auto; width:min(80vw,320px); background:rgba(10,17,40,.98);
+      flex-direction:column; justify-content:center; gap:1.8rem; padding:2rem;
+      transform:translateX(100%); transition:transform .35s ease; backdrop-filter:blur(10px);
+    }
+    nav.links.open{ transform:translateX(0); }
+    nav.links a{ font-size:1.2rem; }
+    .burger{ display:flex; }
+    .burger.open span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
+    .burger.open span:nth-child(2){ opacity:0; }
+    .burger.open span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
+    .intro-grid{ grid-template-columns:1fr; }
+    .intro-media{ order:-1; max-width:440px; margin:0 auto; }
+    .intro-media .badge{ left:auto; right:-8px; }
+    .drink-grid{ grid-template-columns:1fr 1fr; }
+    .food-grid{ grid-template-columns:1fr 1fr; }
+    .visit-grid{ grid-template-columns:1fr; }
+    .float.b,.float.c{ display:none; }
+  }
+  @media (max-width:560px){
+    .drink-grid{ grid-template-columns:1fr; }
+    .food-grid{ grid-template-columns:1fr; }
+    .food-card{ aspect-ratio:16/10; }
+    .hero-facts{ gap:1rem 1.4rem; }
+    .btn{ padding:.85rem 1.4rem; }
+    .hero-actions{ width:100%; }
+    .hero-actions .btn{ flex:1 1 auto; justify-content:center; }
+    .hero h1 br{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo"><span class="mark">🍹</span><b>Margarita Island</b></a>
+    <nav class="links" id="menu">
+      <a href="#story">The Spot</a>
+      <a href="#drinks">Margaritas</a>
+      <a href="#food">Food</a>
+      <a href="#vibe">Nights</a>
+      <a href="#visit">Visit</a>
+      <a href="tel:+19177233232" class="nav-cta">📞 Call Us</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg"><img src="images/hero.jpg" alt="Sunset over the Coney Island boardwalk and beach" /></div>
+    <span class="float a">🍋</span>
+    <span class="float b">🌴</span>
+    <span class="float c">🍹</span>
+    <div class="wrap hero-content">
+      <span class="eyebrow reveal">🌊 Coney Island, Brooklyn</span>
+      <h1 class="reveal d1">Frozen margaritas,<br /><span class="grad-text">beach vibes,</span> good times.</h1>
+      <p class="slogan script reveal d2">Know when to give up and have a margarita.</p>
+      <div class="hero-actions reveal d3">
+        <a href="#drinks" class="btn btn-primary">See the Drinks 🍹</a>
+        <a href="#visit" class="btn btn-ghost">Find Us 📍</a>
+      </div>
+      <div class="hero-facts reveal d3">
+        <div><span class="ic">🎡</span> Steps from the Wonder Wheel</div>
+        <div><span class="ic">☀️</span> Indoor &amp; outdoor</div>
+        <div><span class="ic">🎧</span> Live DJs &amp; sports</div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span></span>Scroll</div>
+  </section>
+
+  <!-- STORY -->
+  <section class="pad" id="story">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <span class="kicker reveal">Coney Island's biggest bar &amp; grill</span>
+        <h2 class="sec-title reveal d1">Your island escape, right on the boardwalk.</h2>
+        <p class="lead reveal d2">Margarita Island is Coney Island's largest indoor and outdoor bar and grill — just steps from the beach, Luna Park and the iconic Wonder Wheel. Sip a signature frozen margarita, dig into classic Coney Island bites, and soak up that laid-back coastal energy. As day turns to night, the music turns up and the party begins.</p>
+        <div class="chips reveal d2">
+          <span class="chip">🍹 Signature Frozen Margaritas</span>
+          <span class="chip">🌮 Coney Island Bites</span>
+          <span class="chip">🎧 Live DJs</span>
+          <span class="chip">📺 Games on the TVs</span>
+          <span class="chip">🌇 Indoor + Outdoor Patio</span>
+        </div>
+      </div>
+      <div class="intro-media reveal d1">
+        <img src="images/margarita.jpg" alt="Frozen margarita with a salted rim and lime wheel" />
+        <div class="badge">
+          <span class="big">🍸</span>
+          <div><b>Happy Hour</b><small>Mon–Thu · 2–6 PM</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINKS -->
+  <section class="drinks pad" id="drinks">
+    <span class="float a" style="top:12%;opacity:.25">🍋</span>
+    <div class="wrap">
+      <span class="kicker reveal" style="color:var(--gold)">On the rocks or frozen</span>
+      <h2 class="sec-title reveal d1">The margaritas that started it all.</h2>
+      <p class="lead reveal d2">Hand-shaken, blended ice-cold, and built for beach weather. Here's a taste of what's pouring.</p>
+      <div class="drink-grid">
+        <div class="drink reveal d1"><div class="emoji">🍹</div><h3>Classic Frozen Margarita</h3><p>Tequila, triple sec, fresh lime and a salted rim — blended into an ice-cold slush.</p><span class="price">$12</span></div>
+        <div class="drink reveal d2"><div class="emoji">🍓</div><h3>Strawberry Sunset</h3><p>Sweet strawberry swirl over our frozen classic. Tastes like July on the boardwalk.</p><span class="price">$13</span></div>
+        <div class="drink reveal d3"><div class="emoji">🥭</div><h3>Mango Tango</h3><p>Tropical mango, tequila and a chili-lime rim for a little island heat.</p><span class="price">$13</span></div>
+        <div class="drink reveal d1"><div class="emoji">🍺</div><h3>Ice-Cold Draughts</h3><p>Rotating local and imported beers, always poured frosty. Ask your server what's on.</p><span class="price">from $7</span></div>
+        <div class="drink reveal d2"><div class="emoji">🍍</div><h3>Piña Paradise</h3><p>Creamy blended piña colada with fresh pineapple — vacation in a glass.</p><span class="price">$13</span></div>
+        <div class="drink reveal d3"><div class="emoji">🧊</div><h3>The Island Pitcher</h3><p>Your favorite margarita by the pitcher — made to share with the whole crew.</p><span class="price">$38</span></div>
+      </div>
+      <p class="note reveal">Sample menu shown — full drink list &amp; final pricing coming soon. Must be 21+ to be served alcohol.</p>
+    </div>
+  </section>
+
+  <!-- FOOD -->
+  <section class="pad" id="food">
+    <div class="wrap">
+      <span class="kicker reveal">From the grill</span>
+      <h2 class="sec-title reveal d1">Food that goes with a good time.</h2>
+      <p class="lead reveal d2">Shareable, crave-able, straight off the grill — the perfect partner for round two.</p>
+      <div class="food-grid">
+        <div class="food-card reveal d1">
+          <img src="images/tacos.jpg" alt="Crispy tacos with fresh toppings" />
+          <div class="cap"><h3>Island Tacos</h3><p>Crispy, loaded and dressed to impress.</p></div>
+        </div>
+        <div class="food-card reveal d2">
+          <img src="images/nachos.jpg" alt="Loaded nachos with cheese and jalapeños" />
+          <div class="cap"><h3>Loaded Nachos</h3><p>Melted cheese, jalapeños, the works.</p></div>
+        </div>
+        <div class="food-card reveal d3">
+          <img src="images/burger.jpg" alt="Cheeseburger with a side of fries" />
+          <div class="cap"><h3>Boardwalk Burger</h3><p>Juicy classic with crispy golden fries.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIBE -->
+  <section class="vibe pad" id="vibe">
+    <div class="vibe-bg"><img src="images/nightlife.jpg" alt="Guests toasting cocktails under neon lights" /></div>
+    <div class="wrap">
+      <div class="vibe-inner">
+        <span class="kicker reveal" style="color:var(--gold)">When the sun goes down</span>
+        <h2 class="reveal d1">The beach bar by day. The party by night.</h2>
+        <p class="reveal d2">As the day turns into night, the energy picks up — live DJs, music, events and that electric Coney Island nightlife. Grab a pitcher, claim a spot on the patio, and stay a while.</p>
+        <p class="reveal d2">Open 7 days a week, rain or shine.</p>
+        <a href="#visit" class="btn btn-primary reveal d3" style="margin-top:.6rem">Plan Your Night 🌙</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="pad" id="visit" style="background:#fff6ee">
+    <div class="wrap">
+      <span class="kicker reveal">Come hang out</span>
+      <h2 class="sec-title reveal d1">Find us on the boardwalk.</h2>
+      <div class="visit-grid" style="margin-top:2.4rem">
+        <div class="info-card reveal d1">
+          <div class="info-row">
+            <div class="ic">📍</div>
+            <div><b>Location</b><a href="https://www.google.com/maps?q=1105+Bowery+Street+Brooklyn+NY+11224" target="_blank" rel="noopener">1105 Bowery Street, Coney Island<br />Brooklyn, NY 11224</a></div>
+          </div>
+          <div class="info-row">
+            <div class="ic">🕒</div>
+            <div style="flex:1">
+              <b style="margin-bottom:.5rem">Hours</b>
+              <div class="hours-line"><span>Monday – Friday</span><b>2 PM – Close</b></div>
+              <div class="hours-line"><span>Saturday – Sunday</span><b>12 PM – Close</b></div>
+              <div class="hours-line" style="color:var(--coral)"><span>Happy Hour</span><b style="color:var(--coral)">Mon–Thu · 2–6 PM</b></div>
+              <small style="color:#8a8798">Hours may vary based on weather.</small>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="ic">📞</div>
+            <div><b>Call or Text</b><a href="tel:+19177233232">(917) 723-3232</a> &nbsp;·&nbsp; <a href="tel:+19178031035">(917) 803-1035</a></div>
+          </div>
+          <div class="info-row">
+            <div class="ic">✉️</div>
+            <div><b>Email</b><a href="mailto:margaritaislandconeyisland@gmail.com">margaritaislandconeyisland@gmail.com</a></div>
+          </div>
+          <div class="visit-cta">
+            <a href="https://www.google.com/maps?q=1105+Bowery+Street+Brooklyn+NY+11224" target="_blank" rel="noopener" class="btn btn-teal">Get Directions 🧭</a>
+            <a href="tel:+19177233232" class="btn btn-primary">Call Now 📞</a>
+          </div>
+        </div>
+        <div class="map-wrap reveal d2">
+          <iframe title="Map to Margarita Island" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=1105+Bowery+Street+Brooklyn+NY+11224&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="flogo">🍹 Margarita Island</div>
+      <p class="fslogan script">Know when to give up and have a margarita.</p>
+      <div class="socials">
+        <a href="https://instagram.com/margaritaislandci" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+        <a href="tel:+19177233232" aria-label="Phone">📞</a>
+        <a href="mailto:margaritaislandconeyisland@gmail.com" aria-label="Email">✉️</a>
+      </div>
+      <p style="color:rgba(255,255,255,.75)">1105 Bowery Street, Coney Island · Brooklyn, NY 11224</p>
+      <p class="fine">© 2026 Margarita Island. All rights reserved. · Please drink responsibly. Must be 21+.<br />Site by <a href="https://darstac.com" target="_blank" rel="noopener">Darstac</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // sticky nav
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive:true });
+
+    // mobile menu
+    const burger = document.getElementById('burger');
+    const menu = document.getElementById('menu');
+    burger.addEventListener('click', () => {
+      burger.classList.toggle('open');
+      menu.classList.toggle('open');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      burger.classList.remove('open'); menu.classList.remove('open');
+    }));
+
+    // scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
