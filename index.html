@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0a1128" />
+<meta name="theme-color" content="#0a2c50" />
 <title>Margarita Island — Frozen Margaritas & Bar Grill in Coney Island, Brooklyn</title>
 <meta name="description" content="Coney Island's biggest indoor + outdoor bar & grill. Frozen margaritas, tacos, live DJs and beach vibes — steps from the Wonder Wheel at 1105 Bowery Street, Brooklyn." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍹</text></svg>" />
@@ -13,21 +13,21 @@
 <style>
   *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
   :root{
-    --sunset:#ff6b35;
-    --coral:#ff3d7f;
-    --gold:#ffb703;
-    --teal:#0bb4b0;
-    --teal-deep:#087e7b;
-    --navy:#0a1128;
-    --navy-soft:#111a3a;
-    --cream:#fff8f0;
-    --ink:#141225;
-    --sun-grad:linear-gradient(120deg,#ff3d7f 0%,#ff6b35 48%,#ffb703 100%);
-    --ocean-grad:linear-gradient(135deg,#0bb4b0,#087e7b);
+    --sunset:#f26a2a;
+    --coral:#d63a2a;
+    --gold:#ffc93c;
+    --teal:#1b7fd4;
+    --teal-deep:#0e5ea8;
+    --navy:#0a2c50;
+    --navy-soft:#0f3a63;
+    --cream:#fbf3df;
+    --ink:#1d2433;
+    --sun-grad:linear-gradient(120deg,#d63a2a 0%,#f26a2a 48%,#ffc93c 100%);
+    --ocean-grad:linear-gradient(135deg,#1b7fd4,#0e5ea8);
     --radius:20px;
     --max:1200px;
-    --shadow:0 24px 60px rgba(10,17,40,.28);
-    --shadow-sm:0 10px 30px rgba(10,17,40,.14);
+    --shadow:0 24px 60px rgba(10,44,80,.28);
+    --shadow-sm:0 10px 30px rgba(10,44,80,.14);
   }
   html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   body{
@@ -52,12 +52,12 @@
     cursor:pointer; border:none; transition:transform .2s ease, box-shadow .2s ease, background .2s;
     white-space:nowrap;
   }
-  .btn-primary{ background:var(--sun-grad); color:#fff; box-shadow:0 12px 28px rgba(255,61,127,.4); }
-  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 40px rgba(255,61,127,.5); }
+  .btn-primary{ background:var(--sun-grad); color:#fff; box-shadow:0 12px 28px rgba(214,58,42,.4); }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 18px 40px rgba(214,58,42,.5); }
   .btn-ghost{ background:rgba(255,255,255,.14); color:#fff; border:1.5px solid rgba(255,255,255,.5); backdrop-filter:blur(6px); }
   .btn-ghost:hover{ background:rgba(255,255,255,.24); transform:translateY(-3px); }
-  .btn-teal{ background:var(--ocean-grad); color:#fff; box-shadow:0 12px 28px rgba(11,180,176,.4); }
-  .btn-teal:hover{ transform:translateY(-3px); box-shadow:0 18px 40px rgba(11,180,176,.5); }
+  .btn-teal{ background:var(--ocean-grad); color:#fff; box-shadow:0 12px 28px rgba(27,127,212,.4); }
+  .btn-teal:hover{ transform:translateY(-3px); box-shadow:0 18px 40px rgba(27,127,212,.5); }
 
   /* ---------- NAV ---------- */
   header.nav{
@@ -66,7 +66,7 @@
     padding:1.1rem clamp(22px,4vw,48px);
     transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
   }
-  header.nav.scrolled{ background:rgba(10,17,40,.92); backdrop-filter:blur(12px); box-shadow:0 6px 24px rgba(0,0,0,.28); padding:.7rem clamp(22px,4vw,48px); }
+  header.nav.scrolled{ background:rgba(10,44,80,.92); backdrop-filter:blur(12px); box-shadow:0 6px 24px rgba(0,0,0,.28); padding:.7rem clamp(22px,4vw,48px); }
   .logo{ display:flex; align-items:center; gap:.55rem; color:#fff; font-size:1.5rem; }
   .logo .mark{ font-size:1.7rem; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
   .logo b{ font-family:'Pacifico',cursive; font-weight:400; font-size:1.5rem; letter-spacing:.5px; }
@@ -75,7 +75,7 @@
   nav.links a::after{ content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px; background:var(--gold); transition:width .25s ease; }
   nav.links a:hover::after{ width:100%; }
   nav.links a:hover{ opacity:1; }
-  .nav-cta{ background:var(--sun-grad); color:#fff !important; padding:.6rem 1.25rem; border-radius:999px; box-shadow:0 8px 20px rgba(255,61,127,.4); }
+  .nav-cta{ background:var(--sun-grad); color:#fff !important; padding:.6rem 1.25rem; border-radius:999px; box-shadow:0 8px 20px rgba(214,58,42,.4); }
   .nav-cta::after{ display:none; }
   .burger{ display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; z-index:110; }
   .burger span{ width:26px; height:3px; background:#fff; border-radius:3px; transition:.3s; }
@@ -88,7 +88,7 @@
   .hero-bg{ position:absolute; inset:0; z-index:-2; }
   .hero-bg img{ width:100%; height:100%; object-fit:cover; animation:slowzoom 20s ease-in-out infinite alternate; }
   @keyframes slowzoom{ from{ transform:scale(1);} to{ transform:scale(1.12);} }
-  .hero-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,17,40,.35) 0%, rgba(10,17,40,.35) 40%, rgba(10,17,40,.82) 100%); }
+  .hero-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,44,80,.35) 0%, rgba(10,44,80,.35) 40%, rgba(10,44,80,.82) 100%); }
   .hero-content{ position:relative; z-index:2; padding-top:80px; }
   .hero .eyebrow{
     display:inline-flex; align-items:center; gap:.5rem; font-weight:600; font-size:.9rem;
@@ -132,7 +132,7 @@
   .intro-media .badge b{ display:block; font-size:1.05rem; }
   .intro-media .badge small{ color:#8a8798; font-size:.82rem; }
   .chips{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.8rem; }
-  .chip{ display:inline-flex; align-items:center; gap:.5rem; background:#fff; border:1.5px solid #ffe0d0; color:#3a3850; font-weight:600; font-size:.92rem; padding:.55rem 1.05rem; border-radius:999px; box-shadow:var(--shadow-sm); }
+  .chip{ display:inline-flex; align-items:center; gap:.5rem; background:#fff; border:1.5px solid #f0dca8; color:#3a3850; font-weight:600; font-size:.92rem; padding:.55rem 1.05rem; border-radius:999px; box-shadow:var(--shadow-sm); }
 
   /* ---------- DRINKS ---------- */
   .drinks{ background:var(--navy); color:#fff; overflow:hidden; }
@@ -143,7 +143,7 @@
     border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:1.6rem;
     transition:transform .3s ease, border-color .3s ease, background .3s;
   }
-  .drink:hover{ transform:translateY(-8px); border-color:var(--gold); background:linear-gradient(180deg,rgba(255,183,3,.14),rgba(255,255,255,.03)); }
+  .drink:hover{ transform:translateY(-8px); border-color:var(--gold); background:linear-gradient(180deg,rgba(255,201,60,.16),rgba(255,255,255,.03)); }
   .drink .emoji{ font-size:2.4rem; margin-bottom:.7rem; }
   .drink h3{ font-size:1.3rem; margin-bottom:.35rem; }
   .drink p{ color:rgba(255,255,255,.66); font-size:.95rem; }
@@ -157,7 +157,7 @@
   .food-card:hover img{ transform:scale(1.08); }
   .food-card .cap{
     position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
-    padding:1.4rem; color:#fff; background:linear-gradient(180deg,transparent 40%,rgba(10,17,40,.85));
+    padding:1.4rem; color:#fff; background:linear-gradient(180deg,transparent 40%,rgba(10,44,80,.85));
   }
   .food-card .cap h3{ font-size:1.4rem; }
   .food-card .cap p{ font-size:.92rem; opacity:.85; }
@@ -166,7 +166,7 @@
   .vibe{ position:relative; color:#fff; overflow:hidden; }
   .vibe-bg{ position:absolute; inset:0; z-index:-2; }
   .vibe-bg img{ width:100%; height:100%; object-fit:cover; }
-  .vibe-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(120deg,rgba(10,17,40,.9) 0%,rgba(10,17,40,.55) 60%,rgba(255,61,127,.35) 100%); }
+  .vibe-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(120deg,rgba(10,44,80,.9) 0%,rgba(10,44,80,.55) 60%,rgba(214,58,42,.35) 100%); }
   .vibe-inner{ max-width:34rem; }
   .vibe h2{ font-size:clamp(2rem,5vw,3.4rem); font-weight:900; margin-bottom:1.1rem; }
   .vibe p{ font-size:1.1rem; color:rgba(255,255,255,.85); margin-bottom:1rem; }
@@ -174,9 +174,9 @@
   /* ---------- VISIT ---------- */
   .visit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,3.5rem); align-items:stretch; }
   .info-card{ background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:clamp(1.6rem,3vw,2.6rem); }
-  .info-row{ display:flex; gap:1rem; padding:1.1rem 0; border-bottom:1px solid #f0ece6; }
+  .info-row{ display:flex; gap:1rem; padding:1.1rem 0; border-bottom:1px solid #efe4c8; }
   .info-row:last-child{ border-bottom:none; }
-  .info-row .ic{ font-size:1.5rem; flex-shrink:0; width:44px; height:44px; display:grid; place-items:center; background:linear-gradient(135deg,#fff1e8,#ffe3ef); border-radius:12px; }
+  .info-row .ic{ font-size:1.5rem; flex-shrink:0; width:44px; height:44px; display:grid; place-items:center; background:linear-gradient(135deg,#fdf0cf,#e3f0fc); border-radius:12px; }
   .info-row b{ display:block; font-size:1.02rem; }
   .info-row span,.info-row a{ color:#5a5770; font-size:.96rem; }
   .info-row a:hover{ color:var(--coral); }
@@ -204,7 +204,7 @@
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:900px){
     nav.links{
-      position:fixed; inset:0 0 0 auto; width:min(80vw,320px); background:rgba(10,17,40,.98);
+      position:fixed; inset:0 0 0 auto; width:min(80vw,320px); background:rgba(10,44,80,.98);
       flex-direction:column; justify-content:center; gap:1.8rem; padding:2rem;
       transform:translateX(100%); transition:transform .35s ease; backdrop-filter:blur(10px);
     }
@@ -359,7 +359,7 @@
   </section>
 
   <!-- VISIT -->
-  <section class="pad" id="visit" style="background:#fff6ee">
+  <section class="pad" id="visit" style="background:#fbf1d9">
     <div class="wrap">
       <span class="kicker reveal">Come hang out</span>
       <h2 class="sec-title reveal d1">Find us on the boardwalk.</h2>
