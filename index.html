@@ -162,6 +162,18 @@
   .food-card .cap h3{ font-size:1.4rem; }
   .food-card .cap p{ font-size:.92rem; opacity:.85; }
 
+  /* ---------- ISLAND LIFE GALLERY ---------- */
+  .life-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; margin-top:3rem; }
+  .life-card{ position:relative; border-radius:22px; overflow:hidden; box-shadow:var(--shadow-sm); aspect-ratio:1/1; }
+  .life-card img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .life-card:hover img{ transform:scale(1.08); }
+  .life-card .cap{
+    position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:1.1rem 1.2rem; color:#fff; background:linear-gradient(180deg,transparent 55%,rgba(10,44,80,.85));
+  }
+  .life-card .cap h3{ font-size:1.15rem; }
+  .life-card .cap p{ font-size:.85rem; opacity:.85; }
+
   /* ---------- VIBE ---------- */
   .vibe{ position:relative; color:#fff; overflow:hidden; }
   .vibe-bg{ position:absolute; inset:0; z-index:-2; }
@@ -219,6 +231,7 @@
     .intro-media .badge{ left:auto; right:-8px; }
     .drink-grid{ grid-template-columns:1fr 1fr; }
     .food-grid{ grid-template-columns:1fr 1fr; }
+    .life-grid{ grid-template-columns:1fr 1fr; }
     .visit-grid{ grid-template-columns:1fr; }
     .float.b,.float.c{ display:none; }
   }
@@ -339,6 +352,33 @@
         <div class="food-card reveal d3">
           <img src="images/burger.jpg" alt="Cheeseburger with a side of fries" />
           <div class="cap"><h3>Boardwalk Burger</h3><p>Juicy classic with crispy golden fries.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ISLAND LIFE -->
+  <section class="pad" id="life" style="background:#fbf1d9">
+    <div class="wrap">
+      <span class="kicker reveal">Island life</span>
+      <h2 class="sec-title reveal d1">Good times, all summer long.</h2>
+      <p class="lead reveal d2">Boardwalk afternoons, run-club finish lines, and nights under the string lights — this is what it looks like out here.</p>
+      <div class="life-grid">
+        <div class="life-card reveal d1">
+          <img src="images/life-patio.jpg" alt="Friends playing Jenga at a blue patio table on the Coney Island boardwalk" />
+          <div class="cap"><h3>Boardwalk Days</h3><p>Games &amp; margs on the patio</p></div>
+        </div>
+        <div class="life-card reveal d2">
+          <img src="images/life-runclub1.jpg" alt="Three runners showing their race medals" />
+          <div class="cap"><h3>Race Day Rewards</h3><p>Post-run medals &amp; cold ones</p></div>
+        </div>
+        <div class="life-card reveal d3">
+          <img src="images/life-runclub2.jpg" alt="Three smiling runners with finisher medals" />
+          <div class="cap"><h3>Run Clubs Welcome</h3><p>Finish-line celebrations</p></div>
+        </div>
+        <div class="life-card reveal d3">
+          <img src="images/life-night.jpg" alt="Two friends toasting at the bar under string lights at night" />
+          <div class="cap"><h3>Coney Nights</h3><p>Under the string lights</p></div>
         </div>
       </div>
     </div>
